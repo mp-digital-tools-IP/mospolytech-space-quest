@@ -7,7 +7,6 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#070911">
 <title>Московский Политех — Мягкая посадка</title>
-<link rel="stylesheet" href="../../assets/mission-system.css">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#070911;color:#fff;font-family:Arial,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -22,12 +21,22 @@ body{display:flex;align-items:center;justify-content:center;min-width:0;overscro
 #countdown{font-size:132px;font-weight:900;line-height:1;text-shadow:0 0 36px rgba(229,29,42,.42)}#count-sub{position:absolute;top:65%;left:0;right:0;text-align:center;color:#e51d2a;font-size:13px;font-weight:800;letter-spacing:.18em}#warning{position:absolute;left:50%;top:68px;transform:translateX(-50%);z-index:10;background:rgba(148,20,30,.9);border:1px solid #ff737d;border-radius:999px;padding:8px 14px;font-size:11px;font-weight:800;letter-spacing:.08em;display:none}#warning.show{display:block}
 #rotate-note{display:none;position:fixed;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:80;background:rgba(15,18,27,.94);border:1px solid #424854;border-radius:999px;padding:8px 14px;color:#d5d9df;font-size:12px;white-space:nowrap;pointer-events:none}@media(orientation:portrait) and (max-width:600px){#rotate-note{display:block}}
 </style>
+<link rel="stylesheet" href="../../assets/mission-system.css">
 </head>
 <body>
 <div id="viewport-shell"><div id="game-container">
 <canvas id="gameCanvas" width="800" height="600"></canvas><div id="brandbar"><img src="../../assets/polytech_logo_main_RGB_RUS.png" alt="Московский Политех"></div><div id="warning">СНИЗЬ V↓ ДО 30 М/С</div>
 <div id="cockpit"><div id="telemetry" class="panel"><div class="kicker">Посадочная телеметрия</div><div class="stat">Высота: <strong><span id="altitude">0</span> м</strong></div><div class="stat">Скорость: <strong><span id="velocity">0.0</span> м/с</strong></div><div class="stat">Вертикальная V↓: <strong><span id="vvelocity">0.0</span> м/с</strong> <span style="color:#8c939d">(≤30)</span></div><div class="stat">Угол: <strong><span id="angle">0</span>°</strong></div><div class="stat">Топливо: <strong><span id="fuel">100</span>%</strong></div></div><div id="mission-panel" class="panel"><div id="mission-status">MP-03</div><div id="mission-title">МЯГКАЯ ПОСАДКА</div><div id="mission-hint">Найди красную площадку. Для успешного касания вертикальная скорость V↓ должна быть не выше 30 м/с.</div></div><div id="touch-controls"><button class="control" id="left" data-key="left">↺</button><button class="control" id="thrust" data-key="up">↑<small>ТЯГА</small></button><button class="control" id="right" data-key="right">↻</button></div></div>
-<div id="start-overlay" class="overlay active"><div class="card"><div class="kicker">МИССИЯ 02 / 04 · MP-03</div><h1>Мягкая посадка</h1><p>Посади модуль Московского Политеха на отмеченную площадку. Главный ориентир перед касанием — <b>V↓ ≤ 30 м/с</b>.</p><div class="steps"><div class="step"><b>01 · НАЙДИ ПЛОЩАДКУ</b><span>Красный участок поверхности — единственная безопасная зона.</span></div><div class="step"><b>02 · ПОГАСИ СКОРОСТЬ</b><span>К касанию снизь вертикальную скорость V↓ до 30 м/с или ниже.</span></div><div class="step"><b>03 · ВЫРОВНЯЙ МОДУЛЬ</b><span>Допуск: V↓ ≤30 м/с, боковой снос ≤25 м/с, угол ≤16°.</span></div></div><button class="action" onclick="startCountdown()">НАЧАТЬ ПОСАДКУ</button></div></div>
+<div id="start-overlay" class="overlay active"><div class="card briefing-card">
+    <img class="briefing-art" src="../../assets/covers/landing.webp" alt="" width="880" height="1040" onerror="this.onerror=null;this.src='../../assets/splash-landing.svg'">
+    <div class="briefing-copy">
+      <h1>Мягкая посадка</h1>
+      <p>Направь модуль к красной площадке. Перед касанием погаси скорость.</p>
+      <ul><li>Скорость снижения V↓ ≤ 30 м/с.</li><li>Боковой снос до 25 м/с, наклон до 16°.</li></ul>
+      <div class="key-guide">← → — наклон, ↑ — тяга.</div>
+      <button class="action" onclick="startCountdown()">НАЧАТЬ ПОСАДКУ</button>
+    </div>
+  </div></div>
 <div id="count-overlay" class="overlay"><div id="countdown">3</div><div id="count-sub">СИСТЕМЫ ГОТОВЫ</div></div>
 <div id="result-overlay" class="overlay"><div class="card"><div class="kicker" id="result-kicker">Результат миссии</div><h1 id="result-title">Посадка выполнена</h1><p id="result-text"></p><button class="action" onclick="resetMission()">СЛЕДУЮЩАЯ ПОПЫТКА</button></div></div>
 </div></div><div id="rotate-note">Для игры удобнее повернуть iPhone горизонтально</div>

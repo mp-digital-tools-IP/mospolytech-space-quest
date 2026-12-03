@@ -2,54 +2,15 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#ffffff">
 <title>Московский Политех — Космические миссии</title>
+<link rel="stylesheet" href="assets/hub.css">
 <style>
-:root{--red:#e51d2a;--red-dark:#c91824;--black:#111214;--text:#171a20;--gray:#f3f5f8;--line:#dfe3e9;--muted:#69717c}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#fff;color:var(--text);font-family:Arial,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-body{-webkit-font-smoothing:antialiased;overscroll-behavior:none}
-button,a{font:inherit;-webkit-appearance:none;appearance:none}
-a{text-decoration:none;color:inherit}
-.app{position:fixed;inset:0;padding:18px 24px 20px;display:flex;flex-direction:column;overflow:hidden}
-.header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex:0 0 auto}
-.logo{width:225px;max-width:46vw;height:auto;display:block}
-.event{font-size:11px;color:#69717c;text-align:right;line-height:1.25}.event b{display:block;color:var(--red);letter-spacing:.08em;text-transform:uppercase;font-size:10px}
-.redline{width:78px;height:6px;border-radius:3px;background:var(--red);margin:10px 0 12px;flex:0 0 auto}
-.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex:0 0 auto}
-.hero-copy{max-width:760px}.kicker{color:var(--red);font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:12px}
-h1{margin:8px 0 10px;font-size:46px;line-height:.98;letter-spacing:-.04em;color:var(--black)}
-.lead{margin:0;color:#444b55;font-size:16px;line-height:1.42;max-width:690px}
-.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
-.primary,.secondary{border-radius:12px;min-height:54px;padding:0 20px;font-weight:800;font-size:15px;display:inline-flex;align-items:center;justify-content:center;border:0;cursor:pointer}
-.primary{background:var(--red);color:#fff;box-shadow:0 10px 24px rgba(229,29,42,.16)}.primary:active{background:var(--red-dark)}
-.secondary{background:#fff;color:#111;border:1px solid #cfd4dc}
-.grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
-.card{position:relative;min-width:0;background:var(--gray);border:1px solid var(--line);border-radius:17px;padding:16px;display:flex;flex-direction:column;overflow:hidden;transition:transform .15s ease,border-color .15s ease}
-.card:active{transform:scale(.99);border-color:#b7bdc6}.num{font-size:11px;color:var(--red);font-weight:900;letter-spacing:.11em}.card h2{margin:8px 0 7px;font-size:23px;line-height:1.02;letter-spacing:-.025em}.card p{margin:0;color:#5b626d;font-size:13px;line-height:1.34}.meta{margin-top:auto;padding-top:12px;font-size:10px;color:#89909a;font-weight:700;letter-spacing:.05em;text-transform:uppercase}.icon{position:absolute;right:12px;bottom:9px;font-size:38px;opacity:.09;font-weight:900}.card:after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--red)}
-.footer{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:11px;color:#858c95}.footer b{color:#111}
 #final{position:fixed;inset:0;z-index:20;background:#fff;display:none;padding:22px;align-items:center;justify-content:center}#final.active{display:flex}
 .finalbox{width:min(920px,96vw);text-align:center}.badge{width:92px;height:92px;border-radius:26px;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;margin:0 auto 16px}.finalbox h2{font-size:42px;margin:4px 0 9px;letter-spacing:-.04em}.finalbox>p{font-size:16px;color:#565e68;margin:0 0 14px}.stamp{margin:10px auto 12px;max-width:680px;background:#fff6f7;border:1px solid #f0c2c6;border-radius:13px;padding:11px 14px;color:#5d1d22;font-size:13px;line-height:1.35}.stamp b{color:var(--red)}.results{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;text-align:left;margin:12px 0}.result{background:var(--gray);border:1px solid var(--line);border-radius:13px;padding:12px}.result b{display:block;font-size:13px;margin-bottom:4px}.result span{font-size:11px;color:#6e7680}.ok{color:#178b4b;font-weight:800}.final-actions{display:flex;gap:10px;justify-content:center;align-items:center;margin-top:14px}.final-actions .primary{min-width:240px}.final-actions .secondary{min-width:185px}
-@media(max-width:900px){.app{padding:14px 16px 16px}.hero{align-items:flex-start}.actions{max-width:245px}.grid{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr)}.card h2{font-size:21px}.logo{width:205px}h1{font-size:40px}.finalbox{width:min(760px,96vw)}}
-@media(max-width:600px){.app{padding:12px 14px 14px}.header{min-height:40px}.logo{width:172px}.event{display:none}.redline{height:5px;margin:6px 0 8px}.hero{display:block}.kicker{font-size:10px}h1{font-size:30px;margin:5px 0 6px}.lead{font-size:13px;line-height:1.3}.actions{margin-top:9px;display:grid;grid-template-columns:1.2fr .8fr;max-width:none}.primary,.secondary{min-height:46px;padding:0 12px;font-size:13px}.grid{gap:8px;margin-top:9px}.card{padding:11px;border-radius:14px}.num{font-size:9px}.card h2{font-size:17px;margin:5px 0 4px}.card p{font-size:11px;line-height:1.25}.meta{font-size:8px;padding-top:6px}.icon{font-size:28px}.footer{display:none}.finalbox h2{font-size:30px}.badge{width:72px;height:72px;border-radius:20px;font-size:35px;margin-bottom:11px}.finalbox>p{font-size:13px}.stamp{font-size:12px;padding:9px 11px}.results{grid-template-columns:repeat(2,1fr);gap:7px;margin:9px 0}.result{padding:9px}.final-actions{display:grid;grid-template-columns:1fr;margin-top:10px}.final-actions .primary,.final-actions .secondary{min-width:0;width:100%}}
-@media(max-height:700px){.lead{display:none}.hero{align-items:center}h1{font-size:32px;margin:5px 0}.grid{margin-top:8px}.card p{display:none}.card h2{font-size:18px}.meta{padding-top:5px}.badge{width:60px;height:60px;border-radius:17px;font-size:30px;margin-bottom:8px}.finalbox h2{font-size:28px}.stamp{margin:7px auto}.results{margin:8px 0}.result{padding:8px}.final-actions{margin-top:8px}.final-actions .primary,.final-actions .secondary{min-height:46px}}
-
-.playerbar{display:flex;align-items:center;gap:9px;margin:9px 0 0;flex:0 0 auto;min-height:42px}
-.playerbar input,.final-name input{height:42px;min-width:0;width:194px;border:1px solid #c7cbd3;border-radius:9px;padding:0 12px;font-size:14px;background:white;color:#111}
-.playerbar input:focus,.final-name input:focus{outline:2px solid #e51d2a;outline-offset:1px}
-.playerbar button,.final-name button{height:42px;border:0;padding:0 15px;border-radius:9px;background:#171a20;color:white;font-size:12px;font-weight:800;cursor:pointer}
-.playerbar .rank-btn{background:#fff;color:#1c2430;border:1px solid #bac1cc}
-.player-msg{color:#69717c;font-size:12px;flex:1;min-width:80px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.card{background:#061324;border:1px solid #1c3849;color:#fff;padding:0;isolation:isolate}
-.cardvisual{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .35s}
-.card:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,rgba(4,11,22,.08) 0%,rgba(5,12,25,.15) 38%,rgba(5,9,19,.92) 73%,#070f1d 100%)}
-.card:active .cardvisual{transform:scale(1.025)}
-.cardinner{display:flex;flex-direction:column;justify-content:flex-end;height:100%;padding:16px;min-height:0}
-.card .num{color:#ff7481;font-size:12px}.card h2{color:#fff;font-size:23px;text-shadow:0 1px 8px #061323}.card p{color:#dbe0e7;font-size:12px}.card .meta{color:#d6b6c0}
-.card .icon{display:none}.card:after{z-index:1}
 #ranking{position:fixed;inset:0;z-index:24;background:rgba(5,9,18,.88);display:none;align-items:center;justify-content:center;padding:15px}#ranking.active{display:flex}
 .rankingbox{width:min(720px,96vw);height:min(680px,94vh);background:white;border-radius:16px;padding:22px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 80px #0009}
 .ranktop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.ranktop h2{font-size:30px;margin:0}.ranktop p{font-size:13px;color:#717985;margin:7px 0 12px}
@@ -64,120 +25,47 @@ h1{margin:8px 0 10px;font-size:46px;line-height:.98;letter-spacing:-.04em;color:
 .final-name{display:flex;align-items:center;justify-content:center;gap:8px;margin:9px 0}.final-name button{background:#e51d2a}
 .final-name-msg{min-height:15px;font-size:11px;color:#6c7480}
 .result .pts{display:block;color:#e51d2a;font-size:22px;font-weight:900;line-height:1.2;margin:4px 0}
-@media(max-width:900px){.cardinner{padding:12px}.player-msg{display:none}.rankhead,.rankrow{grid-template-columns:35px minmax(90px,1fr) 90px 75px}}
-@media(max-width:600px){.playerbar{gap:5px;margin-top:6px;min-height:38px}.playerbar input{width:100%;height:37px;flex:1;font-size:12px;padding:0 8px}.playerbar button{height:37px;font-size:10px;padding:0 9px}.card .cardinner{padding:9px}.card h2{font-size:16px;margin:4px 0}.card p{font-size:10px}.card .num{font-size:10px}.card .meta{font-size:8px}.rankingbox{padding:14px}.ranktop h2{font-size:24px}.rankhead,.rankrow{grid-template-columns:26px minmax(80px,1fr) 78px 54px;gap:3px;padding:9px 6px}.rankrow{font-size:11px}.rankrow b{font-size:13px}.final-score{font-size:27px}.final-name input{width:55%;height:39px}.final-name button{height:39px;font-size:10px}.result .pts{font-size:19px}}
-@media(max-height:700px){.playerbar{margin-top:5px}.card p{display:none}.card .num{font-size:9px}.card h2{font-size:16px}}
-
-/* Responsive desktop / tablets / phones: accessible controls and no clipped text */
-@media(min-width:1200px){
- .app{padding:clamp(18px,2.5vh,40px) clamp(24px,3vw,72px);max-width:1920px;left:50%;right:auto;width:100%;transform:translateX(-50%)}
- .hero-copy{max-width:min(48vw,820px)}
- h1{font-size:clamp(40px,3.4vw,68px)}
- .grid{gap:clamp(12px,1.3vw,22px)}
- .cardinner{padding:clamp(14px,1.6vw,28px)}
- .card h2{font-size:clamp(18px,1.55vw,28px)}
- .card p{font-size:clamp(11px,1vw,16px)}
-}
-@media(max-width:1050px) and (min-width:601px){
- .hero{align-items:center}
- .hero-copy{max-width:58%}
- .actions{width:39%;max-width:none}
- .actions .primary,.actions .secondary{width:100%}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:600px){
- .app{padding:calc(7px + env(safe-area-inset-top,0px)) 10px calc(8px + env(safe-area-inset-bottom,0px))}
- .header{min-height:28px}
- .logo{width:clamp(108px,35vw,150px)}
- .redline{margin:5px 0}
- h1{font-size:clamp(20px,5.7vw,29px);line-height:1.05}
- .kicker{font-size:9px}
- .hero{display:flex;flex-direction:column;align-items:stretch;gap:6px}
- .hero-copy{max-width:none}
- .hero h1{margin:2px 0 3px}
- .lead{display:none}
- .actions{display:grid;grid-template-columns:1.1fr .9fr;gap:6px;margin:0}
- .actions .primary,.actions .secondary{min-height:35px;padding:0 5px;font-size:10px}
- .playerbar{margin-top:6px;min-height:34px}
- .playerbar input{height:34px}
- .playerbar button{height:34px}
- .playerbar .rank-btn{min-width:84px}
- .grid{margin-top:8px;gap:7px;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));overflow:hidden}
- .card{min-height:0;border-radius:12px}
- .cardinner{padding:9px;overflow:hidden}
- .card h2{font-size:clamp(13px,3.8vw,17px);line-height:1.04}
- .card p{font-size:clamp(10px,2.8vw,12px);line-height:1.2}
- .card .meta{font-size:9px}
- .finalbox{max-height:calc(100dvh - 20px)}
- .results{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:600px) and (max-height:680px){
- .header{min-height:22px}
- .logo{width:116px}
- .redline{height:3px;margin:3px 0}
- .hero h1{font-size:20px}
- .kicker{font-size:8px}
- .playerbar{margin-top:3px}
- .grid{margin-top:5px;gap:5px}
- .card .meta,.card p{display:none}
- .card h2{font-size:13px}
- .cardinner{padding:7px}
- .actions .primary,.actions .secondary{min-height:32px}
-}
-@media(min-width:601px) and (max-height:650px){
- .app{padding-top:9px;padding-bottom:9px}
- .redline{margin:4px 0 5px}
- .hero h1{font-size:clamp(27px,3vw,40px)}
- .hero .lead{display:none}
- .grid{margin-top:7px}
- .card p{display:none}
-}
-
-/* GPT Image: four logo-free scenes arranged in a single optimized strip. */
-.card .cardvisual{left:0;width:100%;max-width:100%;height:100%;object-fit:cover;object-position:center}
-.card:before{background:linear-gradient(to bottom,rgba(3,10,19,.04) 0%,rgba(3,10,19,.23) 46%,rgba(3,10,19,.94) 78%,#060f1b 100%)}
 </style>
 </head>
 <body>
 <main class="app">
   <header class="header">
     <img class="logo" src="assets/polytech_logo_main_RGB_RUS.png" alt="Московский Политех">
-    <div class="event"><b>КосмоПрофи 2026</b>Ярмарка космических профессий</div>
+    <div class="header-right"><span class="event">КосмоПрофи 2026</span><button id="open-ranking" class="secondary" type="button">Рейтинг</button></div>
   </header>
-  <div class="redline"></div>
-  <section class="hero">
-    <div class="hero-copy">
-      <div class="kicker">Инженерный космический квест</div>
-      <h1>Выбери миссию<br>или пройди все четыре</h1>
-      <p class="lead">Четыре разные инженерные механики: стыковка, мягкая посадка, орбитальный манёвр и очистка орбиты. Каждая миссия работает отдельно; полный режим проведёт тебя по всем четырём подряд.</p>
-    </div>
-    <div class="actions">
-      <a class="primary" href="campaign.html?step=0">ПРОЙТИ ВСЕ 4</a>
-      <button class="secondary" type="button" onclick="document.getElementById('missions').focus()">ВЫБРАТЬ МИССИЮ</button>
-    </div>
+  <section class="hero" aria-labelledby="hub-title">
+    <div><h1 id="hub-title">Космические миссии</h1>
+    <p class="lead">Выбери одну миссию или пройди весь маршрут.</p></div>
+    <div class="actions"><a class="primary" href="campaign.html?step=0" aria-label="ПРОЙТИ ВСЕ 4">Пройти все 4</a></div>
   </section>
-
-<section class="playerbar" aria-label="Игровой профиль">
- <input id="player-name" type="text" maxlength="25" placeholder="Имя игрока" aria-label="Имя игрока" autocomplete="off">
- <button id="save-player" type="button">ЗАПИСАТЬ ИМЯ</button>
- <button id="open-ranking" class="rank-btn" type="button">🏆 РЕЙТИНГ</button>
- <span id="player-msg" class="player-msg">Имя для рейтинга видно другим игрокам.</span>
- </section>
-  <section class="grid" id="missions" tabindex="-1">
-    <a class="card" href="missions/docking/"><img class="cardvisual" src="assets/covers/docking.webp" onload="if(this.naturalWidth<4){this.onload=null;this.onerror=null;this.src='assets/splash-docking.svg'}" onerror="this.onerror=null;this.src='assets/splash-docking.svg'" alt="" loading="eager" decoding="async"><div class="cardinner">
-      <div class="num">МИССИЯ 01</div><h2>Орбитальная стыковка</h2><p>Взлёт, синхронизация скорости и мягкая стыковка с орбитальным модулем.</p><div class="meta">Управление аппаратом · 90 сек</div><div class="icon">◎</div>
-    </div></a>
-    <a class="card" href="missions/landing/"><img class="cardvisual" src="assets/covers/landing.webp" onload="if(this.naturalWidth<4){this.onload=null;this.onerror=null;this.src='assets/splash-landing.svg'}" onerror="this.onerror=null;this.src='assets/splash-landing.svg'" alt="" loading="eager" decoding="async"><div class="cardinner">
-      <div class="num">МИССИЯ 02</div><h2>Мягкая посадка</h2><p>Найди площадку, погаси скорость и выровняй модуль перед касанием.</p><div class="meta">Физика посадки · инерция</div><div class="icon">▽</div>
-    </div></a>
-    <a class="card" href="missions/orbit/"><img class="cardvisual" src="assets/covers/orbit.webp" onload="if(this.naturalWidth<4){this.onload=null;this.onerror=null;this.src='assets/splash-orbit.svg'}" onerror="this.onerror=null;this.src='assets/splash-orbit.svg'" alt="" loading="eager" decoding="async"><div class="cardinner">
-      <div class="num">МИССИЯ 03</div><h2>Вывод на орбиту</h2><p>Работай импульсами ΔV, подними апогей и круговизируй целевую орбиту.</p><div class="meta">RK4 · 15 импульсов</div><div class="icon">◉</div>
-    </div></a>
-    <a class="card" href="missions/debris/"><img class="cardvisual" src="assets/covers/debris.webp" onload="if(this.naturalWidth<4){this.onload=null;this.onerror=null;this.src='assets/splash-debris.svg'}" onerror="this.onerror=null;this.src='assets/splash-debris.svg'" alt="" loading="eager" decoding="async"><div class="cardinner">
-      <div class="num">МИССИЯ 04</div><h2>Очистка орбиты</h2><p>Пройди три волны мусора, сохрани работающие спутники и очисти сектор.</p><div class="meta">Инерция · 3 волны</div><div class="icon">✦</div>
-    </div></a>
+  <section class="grid" id="missions" aria-label="Выбор миссии">
+    <a class="card docking" href="missions/docking/">
+      <img class="cardvisual" src="assets/covers/docking.webp" alt="" width="880" height="1040" onerror="this.onerror=null;this.src='assets/splash-docking.svg'">
+      <span class="num">Миссия 01</span>
+      <div class="cardinner"><h2>Орбитальная стыковка</h2><p>Сравняй скорость и соедини два аппарата.</p></div>
+    </a>
+    <a class="card landing" href="missions/landing/">
+      <img class="cardvisual" src="assets/covers/landing.webp" alt="" width="880" height="1040" onerror="this.onerror=null;this.src='assets/splash-landing.svg'">
+      <span class="num">Миссия 02</span>
+      <div class="cardinner"><h2>Мягкая посадка</h2><p>Посади модуль на лунную площадку.</p></div>
+    </a>
+    <a class="card orbit" href="missions/orbit/">
+      <img class="cardvisual" src="assets/covers/orbit.webp" alt="" width="880" height="1040" onerror="this.onerror=null;this.src='assets/splash-orbit.svg'">
+      <span class="num">Миссия 03</span>
+      <div class="cardinner"><h2>Вывод на орбиту</h2><p>Переведи спутник на заданную орбиту.</p></div>
+    </a>
+    <a class="card debris" href="missions/debris/">
+      <img class="cardvisual" src="assets/covers/debris.webp" alt="" width="880" height="1040" onerror="this.onerror=null;this.src='assets/splash-debris.svg'">
+      <span class="num">Миссия 04</span>
+      <div class="cardinner"><h2>Очистка орбиты</h2><p>Расчисти сектор и сохрани спутники.</p></div>
+    </a>
   </section>
-  <footer class="footer"><span><b>Московский Политех</b> · инженерные миссии</span><span>4 независимые игровые механики</span></footer>
+  <section class="playerbar" aria-label="Игровой профиль">
+    <label for="player-name">Имя для рейтинга</label>
+    <div class="name-controls"><input id="player-name" type="text" maxlength="25" placeholder="Твой псевдоним" aria-describedby="player-msg" autocomplete="off">
+    <button id="save-player" type="button" class="secondary">Сохранить</button></div>
+    <span id="player-msg" class="player-msg" role="status">Необязательно. Имя увидят другие игроки.</span>
+  </section>
 </main>
 
 <section id="final" aria-live="polite">
@@ -197,7 +85,7 @@ h1{margin:8px 0 10px;font-size:46px;line-height:.98;letter-spacing:-.04em;color:
 
 <section id="ranking" role="dialog" aria-modal="true" aria-labelledby="rank-title">
  <div class="rankingbox"><div class="ranktop"><div><h2 id="rank-title">Рейтинг космических инженеров</h2><p>Лучший результат участника · максимум 400 очков</p></div><button id="close-ranking" class="rankclose" aria-label="Закрыть рейтинг" type="button">×</button></div>
- <div id="rank-status"></div><div class="rankhead"><span>№</span><span>Игрок</span><span>Очки</span><span>Миссии</span></div><div id="rank-rows" class="rankrows"></div></div></section>
+ <div id="rank-status"></div><div class="rankhead"><span>№</span><span>Игрок</span><span>Очки</span><span>Миссии</span></div><div id="rank-rows" class="rankrows" tabindex="0" aria-label="Результаты игроков" role="region"></div></div></section>
 <script src="assets/leaderboard-config.js"></script>
 <script src="assets/scoreboard.js"></script>
 <script>
@@ -225,7 +113,6 @@ h1{margin:8px 0 10px;font-size:46px;line-height:.98;letter-spacing:-.04em;color:
   if(completed<4){document.querySelector('#final .kicker').textContent='Выполнено '+completed+' из 4 миссий';document.querySelector('#final h2').textContent='Твой инженерный результат';document.getElementById('final-instruction').innerHTML='<b>Сохрани свой результат.</b> Сделай скриншот с очками, продолжай другие миссии и повышай место в рейтинге.'}
   if(data.startedAt){var sec=Math.max(1,Math.round((Date.now()-data.startedAt)/1000));document.getElementById('final-time').innerHTML='Все четыре миссии пройдены за <b>'+sec+' сек</b>.'}
   document.getElementById('next-player').onclick=function(){clearCampaign();if(window.mpScore)window.mpScore.clearPlayer();location.replace('./')};
-  document.getElementById('final-rank-btn').onclick=function(){document.getElementById('ranking').className='active';if(window.mpRefreshRanking)window.mpRefreshRanking()};
   document.getElementById('final').className='active';
   if(window.mpScore&&window.mpScore.player())document.getElementById('final-name-input').value=window.mpScore.player().name;
 })();
@@ -262,11 +149,30 @@ function refresh(){
   }).join('');
  });
 }
-window.mpRefreshRanking=refresh;
-document.getElementById('open-ranking').onclick=function(){ranking.className='active';refresh()};
-document.getElementById('close-ranking').onclick=function(){ranking.className=''};
-ranking.onclick=function(e){if(e.target===ranking)ranking.className=''};
-document.addEventListener('keydown',function(e){if(e.key==='Escape')ranking.className=''});
+var closeButton=document.getElementById('close-ranking');
+var rankingOpener;
+function openRanking(event){
+ rankingOpener=event.currentTarget;
+ ranking.className='active';
+ closeButton.focus();
+ refresh();
+}
+function closeRanking(){
+ ranking.className='';
+ if(rankingOpener)rankingOpener.focus();
+}
+document.getElementById('open-ranking').onclick=openRanking;
+document.getElementById('final-rank-btn').onclick=openRanking;
+closeButton.onclick=closeRanking;
+ranking.onclick=function(e){if(e.target===ranking)closeRanking()};
+ranking.onkeydown=function(e){
+ if(e.key==='Escape')closeRanking();
+ if(e.key==='Tab'){
+   var rows=document.getElementById('rank-rows');
+   if(e.shiftKey && document.activeElement===closeButton){e.preventDefault();rows.focus()}
+   if(!e.shiftKey && document.activeElement===rows){e.preventDefault();closeButton.focus()}
+ }
+};
 var start=document.querySelector('.actions .primary');
 if(start)start.addEventListener('click',function(){try{sessionStorage.removeItem('mp_space_current_scores_v1');sessionStorage.removeItem('mp_space_campaign')}catch(e){}});
 })();
