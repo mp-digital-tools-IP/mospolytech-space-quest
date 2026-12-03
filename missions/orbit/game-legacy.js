@@ -141,8 +141,6 @@ function bind(){
     controls.style.width='330px';
     controls.style.minWidth='330px';
   }
-  var intro=document.querySelector('#start-overlay .card p');
-  if(intro)intro.innerHTML='Спутник находится на низкой круговой орбите. У тебя <b>15 коротких импульсов</b>. Управляй величиной ΔV и <b>углом импульса</b>, чтобы перевести аппарат в красный орбитальный коридор и стабилизировать траекторию.';
   document.addEventListener('keydown',function(e){
      var tag=e.target&&e.target.tagName;
      if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||e.altKey||e.ctrlKey||e.metaKey)return;
