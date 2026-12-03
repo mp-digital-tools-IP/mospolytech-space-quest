@@ -103,12 +103,21 @@ function wireScore(m,id){
   }
   check();window.setInterval(check,210);
 }
+function trackBriefing(){
+  var overlay=document.getElementById('start-overlay')||document.getElementById('campaign-start-overlay');
+  if(!overlay)return;
+  function update(){
+    document.documentElement.classList.toggle('mp-briefing-open',visible(overlay));
+  }
+  update();
+  new MutationObserver(update).observe(overlay,{attributes:true,attributeFilter:['class','style']});
+}
 function init(){
   var id=detect(),m=meta[id];if(!m)return;
   document.documentElement.className+=' mp-mission-'+id;
   var inCampaign=false;try{inCampaign=window.self!==window.top}catch(e){inCampaign=true}
   if(inCampaign)document.documentElement.className+=' mp-in-campaign';
-  var container=document.getElementById('game-container');insertTop(container,m);decorateStart(m);decorateResults();wireNextGame(m,inCampaign);wireScore(m,id);
+  var container=document.getElementById('game-container');insertTop(container,m);trackBriefing();decorateStart(m);decorateResults();wireNextGame(m,inCampaign);wireScore(m,id);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
