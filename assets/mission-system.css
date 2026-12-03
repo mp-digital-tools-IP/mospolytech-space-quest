@@ -14,14 +14,7 @@
 .mp-card-kicker{display:flex!important;align-items:center;justify-content:center;gap:7px}.mp-card-kicker:before{content:"";display:inline-block;width:18px;height:3px;border-radius:2px;background:var(--mp-red)}
 /* MP-02 intro must fit into the fixed 800x600 game stage without its own scroll area. */
 #campaign-start-overlay,#tutorial-overlay{overflow:hidden!important}
-#campaign-start-overlay{padding:16px 24px!important}
-#campaign-start-overlay .launch-ring{width:82px!important;height:82px!important;margin:2px auto 4px!important}
-#campaign-start-overlay .launch-ring:before{width:58px!important;height:58px!important;border-width:3px!important}
-#campaign-start-overlay h1{font-size:29px!important;margin:3px auto 7px!important}
-#campaign-start-overlay p{font-size:14px!important;line-height:1.34!important;margin:5px auto!important;max-width:610px!important}
-#campaign-start-overlay .mission-steps{margin:9px auto!important;gap:7px!important}
-#campaign-start-overlay .mission-step{padding:8px 9px!important}
-#campaign-start-overlay .mission-step span{line-height:1.23!important}
+
 #campaign-start-overlay .statusbox,#campaign-start-overlay #campaign-modifier{display:none!important}
 #campaign-start-overlay .action{min-height:50px!important;margin-top:5px!important}
 #tutorial-overlay{padding:20px 28px!important}
@@ -30,8 +23,47 @@
 #tutorial-overlay .action{min-height:50px!important;margin-top:6px!important}
 @media(max-width:600px){.mp-series-badge{left:10px;top:9px;min-height:30px;padding:0 9px;font-size:9px}.mp-series-line{left:10px;top:42px;width:54px}.mp-home{left:10px;top:49px;min-height:30px;font-size:9px;padding:0 9px}}
 
-/* Mission briefing splash art: overlays remain the same size and do not introduce scroll. */
-.mp-mission-docking #campaign-start-overlay{background-image:linear-gradient(90deg,rgba(7,9,17,.90),rgba(7,9,17,.91)),url("splash-docking.svg")!important;background-size:cover!important;background-position:center!important}
-.mp-mission-landing #start-overlay .card{background-image:linear-gradient(180deg,rgba(9,12,23,.87),rgba(9,12,23,.91)),url("splash-landing.svg")!important;background-size:cover!important;background-position:center!important}
-.mp-mission-orbit #start-overlay .card{background-image:linear-gradient(180deg,rgba(9,12,23,.87),rgba(9,12,23,.91)),url("splash-orbit.svg")!important;background-size:cover!important;background-position:center!important}
-.mp-mission-debris #start-overlay .card{background-image:linear-gradient(180deg,rgba(9,12,23,.87),rgba(9,12,23,.91)),url("splash-debris.svg")!important;background-size:cover!important;background-position:center!important}
+/* A portrait from the mission menu, next to its playable objective. */
+#start-overlay, #campaign-start-overlay {
+  padding: 106px 26px 26px; background: #0a0c12; text-align: left;
+}
+#start-overlay .briefing-card, #campaign-start-overlay .briefing-card {
+  position: relative; display: grid; grid-template-columns: 40% 1fr; align-items: stretch;
+  width: 100%; max-width: none; height: 100%; margin: 0; padding: 0; overflow: hidden;
+  background: #171b23; border: 1px solid #3c414d; border-radius: 14px; color: white; text-align: left;
+}
+.briefing-art { width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: center; }
+.mp-mission-docking .briefing-art { object-position: right center }
+.briefing-copy { min-width: 0; padding: 24px; align-self: center }
+#start-overlay .briefing-copy h1, #campaign-start-overlay .briefing-copy h1 {
+  margin: 0 0 12px; font-size: 34px; line-height: 1.03; letter-spacing: -.04em;
+}
+#start-overlay .briefing-copy p, #campaign-start-overlay .briefing-copy p { margin: 0; color: #e0e4ea; font-size: 16px; line-height: 1.4 }
+.briefing-copy ul { padding-left: 18px; margin: 15px 0; color: #e0e4ea; font-size: 15px; line-height: 1.35 }
+.briefing-copy li + li { margin-top: 5px }
+.briefing-copy li::marker { color: #ff6573 }
+.key-guide { color: #b7c4d2; font-size: 14px; line-height: 1.35; margin: 0 0 14px }
+.briefing-copy .action { background: #c91828; color: white; min-height: 50px; border-radius: 8px; margin: 0; cursor: pointer }
+.mp-in-campaign #start-overlay, .mp-in-campaign #campaign-start-overlay { padding-top: 78px }
+@media (pointer: coarse) { .key-guide { display: none } }
+@media (max-width: 600px) and (orientation: portrait) {
+  .mp-briefing-open #viewport-shell { position: fixed; inset: 0; width: 100% !important; height: 100% !important }
+  .mp-briefing-open #game-container { width: 100%; height: 100%; transform: none !important }
+  .mp-briefing-open #rotate-note { background: transparent; border: 0; color: #c4cbd4; bottom: max(4px, env(safe-area-inset-bottom)) }
+  .mp-briefing-open .mp-series-badge, .mp-briefing-open .mp-series-line { display: none }
+  .mp-briefing-open .mp-home { top: 8px; left: 10px; height: 40px }
+  .mp-briefing-open #brandbar { right: 12px; top: 9px }
+  .mp-briefing-open #brandbar img { width: 114px }
+  .mp-briefing-open #start-overlay, .mp-briefing-open #campaign-start-overlay { padding: 55px 10px max(44px, calc(36px + env(safe-area-inset-bottom))) }
+  #start-overlay .briefing-card, #campaign-start-overlay .briefing-card {
+    grid-template-columns: 1fr; grid-template-rows: minmax(35px, 1fr) auto; align-content: stretch;
+  }
+  .briefing-art { object-position: center 36% }
+  .mp-mission-docking .briefing-art { width: 113%; max-width: none; margin-left: -13%; object-position: center 32% }
+  .briefing-copy { padding: 16px; background: #171b23; z-index: 1 }
+  #start-overlay .briefing-copy h1, #campaign-start-overlay .briefing-copy h1 { font-size: 27px; margin-bottom: 7px }
+  #start-overlay .briefing-copy p, #campaign-start-overlay .briefing-copy p { font-size: 15px }
+  .briefing-copy ul { margin: 9px 0; font-size: 14px }
+  .briefing-copy .action { width: 100% }
+  @media (max-height: 540px) { .briefing-copy { padding: 11px } .briefing-copy ul { margin: 5px 0 } }
+}

@@ -94,6 +94,22 @@ test('desktop wide and compact mobile home show navigation and mission cards wit
  }
 });
 
+test('all four production covers load at full resolution in the hub and mission briefings', async ({page}) => {
+ await page.goto('/');
+ const cards = page.locator('.card');
+ const missions = ['docking', 'landing', 'orbit', 'debris'];
+ for (const [index, mission] of missions.entries()) {
+  const suffix = '/assets/covers/' + mission + '.webp';
+  const cover = cards.nth(index).locator('img');
+  await expect.poll(() => cover.evaluate(img => [img.currentSrc.endsWith('.webp'), img.naturalWidth, img.naturalHeight])).toEqual([true, 880, 1040]);
+  await cards.nth(index).click();
+  const art = page.locator('.briefing-art');
+  await expect(art).toBeVisible();
+  await expect.poll(() => art.evaluate((img, expected) => img.currentSrc.endsWith(expected) && img.naturalWidth === 880, suffix)).toBe(true);
+  await page.locator('.mp-home').click();
+ }
+});
+
 test('mission cover images display crisp vector fallbacks if HD files are absent',async({browser})=>{
  const ctx=await browser.newContext({viewport:{width:1440,height:900}});
  const page=await ctx.newPage();
