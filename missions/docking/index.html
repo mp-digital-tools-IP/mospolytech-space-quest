@@ -7,7 +7,6 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#070911">
 <title>Московский Политех — Орбитальная стыковка</title>
-<link rel="stylesheet" href="../../assets/mission-system.css">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#070911;color:#fff;font-family:Arial,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -35,6 +34,7 @@ canvas{display:block;width:800px;height:600px;background:#070911}
 #achievement-notification{position:absolute;top:70px;right:14px;background:#161922;border:1px solid #e51d2a;border-radius:10px;padding:10px 13px;display:none;z-index:25;max-width:240px}.achievement-header{color:#e51d2a;font-size:10px;text-transform:uppercase}.achievement-title{font-weight:700;margin:3px 0}.achievement-desc{font-size:11px;color:#aaa}#trophy-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.trophy-item{border:1px solid #333;padding:8px;border-radius:8px}.trophy-icon{font-size:22px}.trophy-name{font-weight:700}.trophy-description{font-size:10px;color:#aaa}
 #start-touch-note{position:absolute;left:14px;bottom:15px;color:#7d838d;font-size:10px;z-index:5}#rotate-note{display:none;position:fixed;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:80;background:rgba(15,18,27,.94);border:1px solid #424854;border-radius:999px;padding:8px 14px;color:#d5d9df;font-size:12px;white-space:nowrap;pointer-events:none}@media(max-width:820px){#brandbar img{width:150px}}@media(orientation:portrait) and (max-width:600px){#rotate-note{display:block}}
 </style>
+<link rel="stylesheet" href="../../assets/mission-system.css">
 </head>
 <body>
 <div id="viewport-shell"><div id="game-container">
@@ -48,10 +48,19 @@ canvas{display:block;width:800px;height:600px;background:#070911}
 </div>
 <div id="message-overlay"><h1 id="msg-title">Статус миссии</h1><p id="msg-detail"></p><button class="action" type="button" onclick="window.mpDockingReset&&window.mpDockingReset()">ЕЩЁ ОДНА ПОПЫТКА</button><p class="instructions">SPACE</p></div>
 <div id="campaign-start-overlay">
-  <div class="launch-ring"></div><h1 id="campaign-day-number">МИССИЯ 01 / 04 · MP-02</h1><p><b>Орбитальная стыковка.</b> За 90 секунд проведи аппарат Московского Политеха от поверхности до мягкой стыковки с орбитальным модулем.</p>
-  <div class="mission-steps"><div class="mission-step"><b>01 · ВЗЛЁТ</b><span>Набери высоту и выйди к орбитальному коридору.</span></div><div class="mission-step"><b>02 · ΔV</b><span>Синхронизируй скорость с движущимся модулем.</span></div><div class="mission-step"><b>03 · СТЫКОВКА</b><span>Подойди снизу и сведи обе относительные скорости в зелёную зону.</span></div></div>
+  <div class="card briefing-card">
+    <img class="briefing-art" src="../../assets/covers/docking.webp" alt="" width="880" height="1040" onerror="this.onerror=null;this.src='../../assets/splash-docking.svg'">
+    <div class="briefing-copy">
+      <h1>Орбитальная стыковка</h1>
+      <p>У тебя 90 секунд, чтобы подойти к орбитальному модулю снизу.</p>
+      <ul><li>Поднимись к синей линии орбиты.</li><li>Боковой тягой сравняй скорость с модулем.</li><li>Сближайся, когда оба индикатора скорости в зелёной зоне.</li></ul>
+      <div class="key-guide">↑ ↓ — вертикальная тяга, ← → — боковая.</div>
+      <button id="launch-button" class="action" type="button" onclick="startLaunchSequence()">НАЧАТЬ СТЫКОВКУ</button>
+    </div>
+  </div>
+  <span id="campaign-day-number" hidden></span>
   <div class="statusbox"><div class="stat-line">Состояние аппарата: <span id="campaign-condition">100%</span></div><div class="stat-line">Запас топлива: <span id="campaign-fuel-budget">100%</span></div><div class="stat-line" style="display:none">Резерв: <span id="campaign-supplies">3</span></div></div>
-  <div id="campaign-modifier"><strong>Штатные условия</strong><br>Система готова к запуску.</div><button id="launch-button" class="action" type="button" onclick="startLaunchSequence()">НАЧАТЬ СТЫКОВКУ</button><button id="new-campaign-button" type="button" style="display:none">Новая кампания</button>
+  <div id="campaign-modifier"><strong>Штатные условия</strong><br>Система готова к запуску.</div><button id="new-campaign-button" type="button" style="display:none">Новая кампания</button>
 </div>
 <div id="pause-overlay"><h1>ПАУЗА</h1><p>Нажми P или ESC для продолжения</p></div>
 <div id="tutorial-overlay"><h1>Орбитальная стыковка</h1><p><b>Цель:</b> состыковать свой аппарат с модулем, движущимся по орбите.</p><p><b>Как действовать:</b></p><p>1. Подними аппарат вверх к синей линии орбиты.<br>2. Боковыми двигателями сравняй горизонтальную скорость с модулем.<br>3. Подходи к мигающему стыковочному узлу <b>снизу</b>.<br>4. Перед контактом обе относительные скорости должны войти в безопасную зону.</p><p><b>Управление:</b> ↑ главный двигатель; ↓ торможение; ← → боковые двигатели.</p><div class="instructions"><button class="action" type="button" onclick="window.mpDockingHideTutorial&&window.mpDockingHideTutorial()">ПОНЯТНО, К МИССИИ</button></div></div>
